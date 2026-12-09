@@ -10,7 +10,9 @@ export const gumroadLinks: BuyLink[] = [
 ];
 
 export const appSites: SiteLink[] = [
-  { name: "All apps", href: "https://apps.remnantsecurity.com/", tag: "Portfolio", blurb: "Public Mac, iOS and web software from Remnant Security: Lectern AI, SnapDog, StatBar, CyberSim and Plumber Puzzle: Pipe Flow, with Lightfence, Night Chorus and Comfy Golf coming soon, plus AI Budget Build, Remnant AI Models and Let Me Retire." },
+  { name: "All apps", href: "https://apps.remnantsecurity.com/", tag: "Portfolio", blurb: "Public Mac, iOS and web software from Remnant Security: Lectern AI, SnapDog, StatBar, CyberSim and Plumber Puzzle: Pipe Flow, with Lightfence, Night Chorus, Comfy Golf and Meridian: Landfall coming soon, plus AI Budget Build, Remnant AI Models and Let Me Retire." },
+  { name: "Remnant Games", href: "https://games.remnantsecurity.com/", tag: "Games · Portfolio", blurb: "Strategy, arcade and small experiments, made and published independently: Meridian: Landfall, Plumber Puzzle, Lightfence, Night Chorus and Comfy Golf." },
+  { name: "Meridian: Landfall", href: "https://meridian.remnantsecurity.com/", tag: "PC · In development", blurb: "A turn-based empire builder on a living alien world. Found cities, work the land, and out-think rivals who only see what their scouts have seen. One campaign, five eras, one evening." },
   { name: "SnapDog", href: "https://snapdog.remnantsecurity.com/", tag: "Mac · $14.99 one-time", blurb: "Capture, record & annotate from your Mac's menu bar — OCR, QR tools, on-device transcription, workflows, and 18 built-in destinations." },
   { name: "Lectern AI", href: "https://lectern.remnantsecurity.com/", tag: "Mac", blurb: "Talk tracks for every slide. Turns decks into instructor-ready teaching packages — talk tracks, labs, quizzes, handouts — on your Mac." },
   { name: "CyberSim", href: "https://cybersim.remnantsecurity.com/", tag: "iOS · Free", blurb: "Cert exam practice for iOS. Security+, CISSP, CEH, and more — 10 certs, 7 question types. Security+ free. Full unlock coming soon." },

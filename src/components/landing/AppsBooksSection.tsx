@@ -36,11 +36,11 @@ export function AppsBooksSection() {
     <section id="apps-books" aria-labelledby="apps-books-title">
       <div className="container">
         <div className="mb-12 max-w-2xl">
-          <h2 id="apps-books-title" className="font-bold">Apps &amp; books</h2>
-          <p className="mt-4 text-lg text-muted-foreground">Mac and iOS software and fiction, also from Remnant Security.</p>
+          <h2 id="apps-books-title" className="font-bold">Apps, games &amp; books</h2>
+          <p className="mt-4 text-lg text-muted-foreground">Mac and iOS software, PC and mobile games, and fiction, also from Remnant Security.</p>
         </div>
         <div className="grid gap-14 lg:grid-cols-1">
-          <Index id="apps" title="Apps" items={appSites} />
+          <Index id="apps" title="Apps &amp; games" items={appSites} />
           <Index id="books" title="Books" items={bookSites} />
         </div>
       </div>
