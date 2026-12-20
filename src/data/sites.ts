@@ -11,6 +11,7 @@ export const gumroadLinks: BuyLink[] = [
 
 export const appSites: SiteLink[] = [
   { name: "All apps", href: "https://apps.remnantsecurity.com/", tag: "Portfolio", blurb: "Public Mac, iOS and web software from Remnant Security: Lectern AI, SnapDog, StatBar, CyberSim and Plumber Puzzle: Pipe Flow, with Lightfence, Night Chorus, Comfy Golf and Meridian: Landfall coming soon, plus AI Budget Build, Remnant AI Models and Let Me Retire." },
+  { name: "Conductor", href: "https://conductor.remnantsecurity.com/", tag: "Mac · Linux · Windows · Free", blurb: "Start a build in your editor. Conductor finds a computer with the right tools and enough room, then brings the result back." },
   { name: "Remnant Games", href: "https://games.remnantsecurity.com/", tag: "Games · Portfolio", blurb: "Strategy, arcade and small experiments, made and published independently: Meridian: Landfall, Plumber Puzzle, Lightfence, Night Chorus and Comfy Golf." },
   { name: "Plastic Front", href: "https://plasticfront.remnantsecurity.com/", tag: "Mac · Linux · In development", blurb: "Build sandbag mazes and command green toy soldiers from the backyard to the Moon. Watch the trailer and explore the three battlefields in Plastic Front." },
   { name: "Meridian: Landfall", href: "https://meridian.remnantsecurity.com/", tag: "PC · In development", blurb: "A turn-based empire builder on a living alien world. Found cities, work the land, and out-think rivals who only see what their scouts have seen. One campaign, five eras, one evening." },
