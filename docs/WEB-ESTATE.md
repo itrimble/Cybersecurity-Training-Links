@@ -57,6 +57,7 @@ One apex, **eighteen public subdomains**. All live as of 2026-11-23. (`aibudgetb
 | `wiki.` | `grokbot-wiki` *(private)* | A `100.120.153.82` + Caddy `:8447` | **Tailnet-only custom domain since 2026-11-23.** The full wiki is served by Caddy on the Mac mini at `https://wiki.remnantsecurity.com:8447/`; the A record is the mini's Tailscale IP, so the public internet cannot route to it. The old GitHub Pages notice is retired. |
 | `aibudgetbuilder.` | `aibudgetbuilder-site` | branch `main` | Added 2026-11-05. Free web tool (not an app); source is `~/projects/aibudgetbuild`, `npm run stage` writes the Pages-ready `stage/` folder (index.html, CNAME, .nojekyll) that is copied into the site repo. Pushing deploys. Listed on apps. and in `sites.ts`. |
 | `comfygolf.` | `comfygolf-site` | branch `main` | Added 2026-11-23. Marketing site plus playable browser demo at `/play/`; source overlay `~/projects/site-templates/sites/comfygolf`, game `~/projects/golfprompt/minimax`. |
+| `loose-ends.` | `loose-ends-site` | branch `main` (protected) | Added 2026-12-19. Mac app in development; source overlay `~/projects/site-templates/sites/loose-ends`, app `~/projects/loose-ends`. |
 
 **Not public web properties.** `prismshift.remnantsecurity.com` is retired
 (its site is now `nightchorus.`). `leavingkentucky.remnantsecurity.com` has a
@@ -223,6 +224,8 @@ The local Tailscale resolver (100.100.100.100) then held the old NXDOMAIN for it
 3601 s SOA minimum; public resolvers and Pages were correct, so flush
 `dscacheutil`/`mDNSResponder` or restart Tailscale rather than changing DNS.
 
+Run 2026-12-19 (`loose-ends` CNAME), through the MCP: backup of 44 records, each checked against `dig @dns1`; sent all 44 plus the new one (45 saved); re-read 45 and every old answer was unchanged. The tool now describes itself as adding to the zone, not replacing it, and sits behind `catalog_execute_write`. That was not tested with a partial set, so keep sending the full one. Backup: `~/dns-backups/remnantsecurity.com-2026-12-19-pre-loose-ends.json`.
+
 Codex refuses this tool in `codex exec` — it is marked approval-required and
 exec runs with `approval: never`. The only override also disables sandboxing
 entirely, so do not use it. Run codex interactively and approve, or use the
@@ -270,6 +273,8 @@ gh api -X PUT repos/itrimble/<repo>/pages -F https_enforced=true
 > recreates the file, so the round trip is safe — but do not stop halfway, and
 > confirm the file is back:
 > `gh api repos/itrimble/<repo>/pages/../contents/CNAME`.
+
+If `main` is protected, clearing the cname is refused (422, seen 2026-12-19 on `loose-ends-site`). Leave the protection on. `gh api -X DELETE repos/itrimble/<repo>/pages` and create it again: it reads the `CNAME` file and asks for the certificate.
 
 `https_enforced` cannot be set before the certificate exists. Skipping that
 last step is what left `alttab` serving plaintext for months.

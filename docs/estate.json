@@ -11,7 +11,7 @@
       "dns1.registrar-servers.com",
       "dns2.registrar-servers.com"
     ],
-    "record_count": 29,
+    "record_count": 45,
     "carries_email": true,
     "email_records": [
       {
@@ -324,6 +324,18 @@
       "status": "live",
       "role": "Comfy Golf marketing site and playable browser demo at /play/",
       "note": "Added 2026-11-23. Built from ~/projects/site-templates/sites/comfygolf; game source ~/projects/golfprompt/minimax. DNS CNAME added via the Namecheap web UI; Pages custom domain and HTTPS verified."
+    },
+    {
+      "domain": "loose-ends.remnantsecurity.com",
+      "repo": "itrimble/loose-ends-site",
+      "local_path": "~/projects/loose-ends-site",
+      "host": "github-pages",
+      "deploy": "branch",
+      "branch": "main",
+      "https_enforced": true,
+      "status": "live",
+      "role": "Loose Ends marketing site and illustrated user guide",
+      "note": "Added 2026-12-19. App in development, no download. Built from ~/projects/site-templates/sites/loose-ends; app source ~/projects/loose-ends."
     }
   ],
   "tls": {
