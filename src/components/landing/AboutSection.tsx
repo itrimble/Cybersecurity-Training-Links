@@ -34,7 +34,7 @@ export function AboutSection() {
         <div>
           <h2 id="about-title" className="font-bold">About Ian Trimble</h2>
           <p className="mt-6 text-lg leading-relaxed">
-            Ian Trimble is an Insider Threat Manager at Google, based in Baton Rouge, Louisiana. He is a
+            Ian Trimble is an Insider Threat Manager at Google, based in Gonzales, Louisiana. He is a
             cybersecurity leader whose work spans incident response, business continuity, and risk
             management. His conference sessions cover insider threats, AI for security operations teams,
             and taking an app from idea to the App Store with AI coding assistants. Through Remnant
