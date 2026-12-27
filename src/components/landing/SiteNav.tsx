@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { appSites, blogHref, bookSites, contactHref, type SiteLink } from "@/data/sites";
+import { appSites, blogHref, bookSites, consultingHref, contactHref, type SiteLink } from "@/data/sites";
 import { Mark } from "./Mark";
 
 function Dropdown({ label, items }: { label: string; items: SiteLink[] }) {
@@ -52,14 +52,15 @@ function Dropdown({ label, items }: { label: string; items: SiteLink[] }) {
   );
 }
 
-// The first four are in-page anchors; Blog is a separate site on its own
-// subdomain. Keeping it in this list means desktop and mobile stay in step,
+// The first four are in-page anchors; Consulting and Blog are separate sites on
+// their own subdomains. Keeping them in this list means desktop and mobile stay in step,
 // since both render from it.
 const primaryLinks = [
   { label: "Career paths", href: "#careers" },
   { label: "Certifications", href: "#certifications" },
   { label: "Courses", href: "#courses" },
   { label: "Pricing", href: "#pricing" },
+  { label: "Consulting", href: consultingHref },
   { label: "Blog", href: blogHref },
 ];
 
@@ -68,10 +69,10 @@ export function SiteNav() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/92 backdrop-blur-md">
       <nav aria-label="Main" className="container flex h-16 items-center justify-between gap-6">
-        <a href="#top" className="flex items-center gap-2.5 font-display text-[1.0625rem] font-semibold tracking-tight">
+        <a href="#top" className="flex items-center gap-2.5 whitespace-nowrap font-display text-[1.0625rem] font-semibold tracking-tight">
           <Mark className="h-6 w-6 text-primary" /> Remnant Security
         </a>
-        <div className="hidden items-center gap-6 lg:flex">
+        <div className="hidden items-center gap-4 whitespace-nowrap lg:flex xl:gap-6">
           {primaryLinks.map((l) => (
             <a key={l.href} href={l.href} className="text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground">{l.label}</a>
           ))}

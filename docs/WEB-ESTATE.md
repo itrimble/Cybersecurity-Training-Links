@@ -58,6 +58,7 @@ One apex, **eighteen public subdomains**. All live as of 2026-11-23. (`aibudgetb
 | `aibudgetbuilder.` | `aibudgetbuilder-site` | branch `main` | Added 2026-11-05. Free web tool (not an app); source is `~/projects/aibudgetbuild`, `npm run stage` writes the Pages-ready `stage/` folder (index.html, CNAME, .nojekyll) that is copied into the site repo. Pushing deploys. Listed on apps. and in `sites.ts`. |
 | `comfygolf.` | `comfygolf-site` | branch `main` | Added 2026-11-23. Marketing site plus playable browser demo at `/play/`; source overlay `~/projects/site-templates/sites/comfygolf`, game `~/projects/golfprompt/minimax`. |
 | `loose-ends.` | `loose-ends-site` | branch `main` (protected) | Added 2026-12-19. Mac app in development; source overlay `~/projects/site-templates/sites/loose-ends`, app `~/projects/loose-ends`. |
+| `consulting.` | `consulting-site` | branch `main` (protected) | Added 2026-12-27. Consulting service: private AI, automation, backup and IT help. Not an app, so it is linked from the apex nav and footer and the apps. nav and footer, not from `appSites`. Static, no build; the repo is `~/projects/trimbletech`. |
 
 **Not public web properties.** `prismshift.remnantsecurity.com` is retired
 (its site is now `nightchorus.`). `leavingkentucky.remnantsecurity.com` has a
@@ -225,6 +226,8 @@ The local Tailscale resolver (100.100.100.100) then held the old NXDOMAIN for it
 `dscacheutil`/`mDNSResponder` or restart Tailscale rather than changing DNS.
 
 Run 2026-12-19 (`loose-ends` CNAME), through the MCP: backup of 44 records, each checked against `dig @dns1`; sent all 44 plus the new one (45 saved); re-read 45 and every old answer was unchanged. The tool now describes itself as adding to the zone, not replacing it, and sits behind `catalog_execute_write`. That was not tested with a partial set, so keep sending the full one. Backup: `~/dns-backups/remnantsecurity.com-2026-12-19-pre-loose-ends.json`.
+
+Run 2026-12-27 (`consulting` CNAME): the record was already answering from `dig @dns1` when the agent checked, so the agent wrote nothing; the Namecheap MCP was not connected. No full zone export was taken. MX, DKIM, apex A/TXT, the Pages challenge TXT and `www` were compared before and after and are identical; they are saved in `~/dns-backups/remnantsecurity.com-2026-12-27-{pre,post}-consulting.dig.txt`. DNS resolved before Pages was enabled, and the certificate was approved within a minute.
 
 Codex refuses this tool in `codex exec` — it is marked approval-required and
 exec runs with `approval: never`. The only override also disables sandboxing
