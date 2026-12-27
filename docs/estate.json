@@ -336,6 +336,18 @@
       "status": "live",
       "role": "Loose Ends marketing site and illustrated user guide",
       "note": "Added 2026-12-19. App in development, no download. Built from ~/projects/site-templates/sites/loose-ends; app source ~/projects/loose-ends."
+    },
+    {
+      "domain": "consulting.remnantsecurity.com",
+      "repo": "itrimble/consulting-site",
+      "local_path": "~/projects/trimbletech",
+      "host": "github-pages",
+      "deploy": "branch",
+      "branch": "main",
+      "https_enforced": true,
+      "status": "live",
+      "role": "Remnant Security consulting service: private AI, automation, backup and IT help",
+      "note": "Added 2026-12-27. Static, no build step. main requires a pull request and the check workflow. Not an app; do not add to appSites."
     }
   ],
   "tls": {

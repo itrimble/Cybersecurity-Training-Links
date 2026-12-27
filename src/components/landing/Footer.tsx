@@ -1,4 +1,4 @@
-import { appSites, bookSites, contactEmail, contactHref, gumroadLinks, gumroadStore } from "@/data/sites";
+import { appSites, bookSites, consultingHref, contactEmail, contactHref, gumroadLinks, gumroadStore } from "@/data/sites";
 import { Github, Mail } from "lucide-react";
 import { Mark } from "./Mark";
 
@@ -28,6 +28,7 @@ const footerLinks: { title: string; links: FooterLink[] }[] = [
   {
     title: "Company",
     links: [
+      { label: "Consulting", href: consultingHref },
       { label: "Contact", href: contactHref },
       { label: "Support", href: "#support" },
       { label: "Privacy", href: "#privacy" },
