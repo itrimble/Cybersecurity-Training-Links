@@ -34,7 +34,7 @@ repo is public.
 
 ## 1. The map
 
-One apex, **eighteen public subdomains**. All live as of 2026-11-23. (`aibudgetbuilder` was added 2026-11-05; `aimodels`, `letmeretire`, `wiki` and `comfygolf` were added after the 2026-10 audit. `prismshift` is retired and its site now serves `nightchorus`.)
+One apex, **twenty-six public subdomains**, plus the tailnet-only `wiki.`. Rechecked 2026-12-27 against the GitHub Pages API: every Pages custom domain with a DNS record is listed below. The rows from `games.` to `conductor.` were already live and were added to this file that day. `prismshift` is retired and its site now serves `nightchorus`.
 
 | Host | Repo | Deploys from | Notes |
 |---|---|---|---|
@@ -58,6 +58,13 @@ One apex, **eighteen public subdomains**. All live as of 2026-11-23. (`aibudgetb
 | `aibudgetbuilder.` | `aibudgetbuilder-site` | branch `main` | Added 2026-11-05. Free web tool (not an app); source is `~/projects/aibudgetbuild`, `npm run stage` writes the Pages-ready `stage/` folder (index.html, CNAME, .nojekyll) that is copied into the site repo. Pushing deploys. Listed on apps. and in `sites.ts`. |
 | `comfygolf.` | `comfygolf-site` | branch `main` | Added 2026-11-23. Marketing site plus playable browser demo at `/play/`; source overlay `~/projects/site-templates/sites/comfygolf`, game `~/projects/golfprompt/minimax`. |
 | `loose-ends.` | `loose-ends-site` | branch `main` (protected) | Added 2026-12-19. Mac app in development; source overlay `~/projects/site-templates/sites/loose-ends`, app `~/projects/loose-ends`. |
+| `games.` | `games-site` | branch `main` (unprotected) | Added 2026-12-09. Games index: links the individual game sites. |
+| `meridian.` | `meridian-site` | branch `main` (unprotected) | Added 2026-12-09. PC and Steam Deck game in development. |
+| `baton.` | `baton` | **GitHub Actions** on `main` (protected) | Repo created 2026-12-17. Served from the product repo itself, not a `-site` repo. |
+| `plasticfront.` | `plasticfront-site` | branch `main` (protected) | Added 2026-12-18. Mac and Linux game in development, no download. |
+| `strixlive.` | `strixlive` | branch `main`, folder `/docs` (unprotected) | Added 2026-12-18. Served from the product repo, folder `/docs`, not a `-site` repo. |
+| `flightdeck.` | `flightdeck-site` | branch `main` (protected) | Added 2026-12-19. Mac and Linux app in private testing, no public installer. |
+| `conductor.` | `conductor-site` | branch `main` (protected) | Added 2026-12-20. Free app for Mac, Linux and Windows; source `~/projects/conductor-fleet`. |
 | `consulting.` | `consulting-site` | branch `main` (protected) | Added 2026-12-27. Consulting service: private AI, automation, backup and IT help. Not an app, so it is linked from the apex nav and footer and the apps. nav and footer, not from `appSites`. Static, no build; the repo is `~/projects/trimbletech`. |
 
 **Not public web properties.** `prismshift.remnantsecurity.com` is retired
