@@ -37,13 +37,13 @@ npm run release:verify   # live post-deploy gate, see below
 
 ## How it deploys
 
-Push to `main` → `.github/workflows/deploy.yml` → `npm ci`, `npm run build`,
+Merge a pull request to `main` → `.github/workflows/deploy.yml` → `npm ci`, `npm run build`,
 GitHub Pages. The custom domain comes from `public/CNAME`, not from the repo
 name, so renaming the repo would not move the site.
 
-There are **no PR checks on this repo and `main` is not protected**. Nothing
-validates a pull request automatically. Run lint and build yourself before
-merging.
+`main` is protected, admins included. A pull request needs a green `build`
+check, which runs lint and build (`.github/workflows/ci.yml`), before it can
+merge.
 
 ### The release gate
 

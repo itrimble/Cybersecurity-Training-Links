@@ -24,8 +24,9 @@ of the truth to keep current.
 - The Namecheap `dns_records_save` tool **replaces the entire DNS zone**, and
   the zone carries the Google Workspace MX and DKIM records. Always send the
   complete record set. See `docs/WEB-ESTATE.md` §4.
-- `main` is unprotected and there are no PR checks. **Pushing is deploying.**
-  `npm run lint && npm run build` is the only gate and you have to run it.
+- `main` is protected: it takes a pull request with a green `build` check.
+  **Merging is deploying.** Run `npm run lint && npm run build` first. Many of
+  the other site repos are still unprotected; see `docs/WEB-ESTATE.md` §3.
 - Reproducing the deployed bundle needs the env var CI passes:
   `VITE_ACADEMY_URL=https://academy.remnantsecurity.com npm run build`.
   Without it the hash differs for identical source.
