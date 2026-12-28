@@ -275,8 +275,8 @@ holding it. Bundle first.
 
 ## Notes for whoever is next
 
-- No PR checks, `main` unprotected. Run `npm run lint && npm run build`
-  yourself.
+- `main` is protected and needs a pull request with a green `build` check.
+  Run `npm run lint && npm run build` before you open one.
 - `core.fileMode=false` is set deliberately; without it a copy through the
   NAS mount shows ~36 phantom mode-only changes.
 - The three book projects, `output/` and `backup/` in the old folder are not

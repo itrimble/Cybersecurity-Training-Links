@@ -20,7 +20,7 @@ perform any of them without reading the named section first.
 | Writing DNS | `dns_records_save` **replaces the entire zone**. The zone carries the Google Workspace MX and DKIM records. A careless write takes down email. | [§4](#4-dns) |
 | Deleting a Pages repo or its `CNAME` file | The custom domain stops resolving and GitHub must re-issue the certificate. Clearing a Pages `cname` deletes that file — safe only as half of the §5 round trip, never on its own. | [§5](#5-tls-certificates) |
 | Rotating the Kit/ConvertKit key | Breaks lead capture if the deployed bundle still uses it. | `SECURITY.md` |
-| Force-pushing `main` on any site repo | `main` is unprotected everywhere and every push deploys. There is no PR gate to catch you. | [§3](#3-deploying) |
+| Force-pushing `main` on any site repo | Most site repos have an unprotected `main` and every push deploys, so nothing catches you there. | [§3](#3-deploying) |
 
 Everything else here is recoverable.
 
@@ -123,12 +123,27 @@ Skipping step 5 is how `alttab` ended up plaintext-only.
 
 ## 3. Deploying
 
-`main` is unprotected on every repo and there are no PR checks anywhere. The
-only gate is the one you run. **Pushing is deploying.**
+**Anything that reaches `main` deploys.** Use a branch and a pull request on
+every repo, whether or not GitHub enforces it. Read from the GitHub API on
+2026-12-28:
+
+- **Pull request and a passing check required:** `Cybersecurity-Training-Links`,
+  `product-diary`, `apps-site`, `aimodels-site`, `loose-ends-site`, `baton`,
+  `plasticfront-site`, `conductor-site`, `consulting-site`.
+- **Passing check required, pull request not required:** `flightdeck-site`.
+- **Not protected, so the only gate is the one you run:** `lightfence-site`,
+  `prismshift-site`, `snapdog-site`, `lectern-site`, `cybersim-site`,
+  `plumberpuzzle-site`, `books-site`, `alttab-site`, `tilepilot-site`,
+  `statbar-site`, `aibudgetbuilder-site`, `letmeretire-site`, `comfygolf-site`,
+  `games-site`, `meridian-site`, `strixlive`.
+- **Protection unavailable (private repo on the free plan):** `remnant-academy`,
+  `grokbot-wiki`.
+
+Check one: `gh api repos/itrimble/<repo>/branches/main/protection`.
 
 ### Static sites (every `-site` repo)
 
-Push to `main`. Pages rebuilds in roughly 30–90 s. Then confirm the live bytes:
+Merge to `main`. Pages rebuilds in roughly 30–90 s. Then confirm the live bytes:
 
 ```sh
 curl -s https://<host>.remnantsecurity.com/ | wc -c   # compare to local

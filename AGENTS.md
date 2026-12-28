@@ -77,8 +77,9 @@ no `api_secret`; keep that assertion. See `SECURITY.md`.
 
 ## Before merging
 
-There are no PR checks and `main` is not protected, so `npm run lint && npm run
-build` is the only gate and you have to run it. After deploying, run
+`main` is protected, admins included: it takes a pull request with a green `build`
+check (lint and build). Merging deploys. Run `npm run lint && npm run build` before
+you open the pull request. After deploying, run
 `CAREER_PLAN_QA_EMAIL=… npm run release:verify` against the live site.
 
 ## Blog posts
