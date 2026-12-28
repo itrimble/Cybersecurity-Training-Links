@@ -80,3 +80,9 @@ no `api_secret`; keep that assertion. See `SECURITY.md`.
 There are no PR checks and `main` is not protected, so `npm run lint && npm run
 build` is the only gate and you have to run it. After deploying, run
 `CAREER_PLAN_QA_EMAIL=… npm run release:verify` against the live site.
+
+## Blog posts
+
+Anything for blog.remnantsecurity.com (writing, screenshots, deploys) goes through the shared `product-diary-blog` skill
+(`~/.agents/skills/product-diary-blog/`). The blog repo is `~/projects/product-diary`; it is public, `main` is protected,
+and a post deployed from an unmerged branch is overwritten by the nightly deploy.

@@ -48,3 +48,9 @@ npm run preview  # Preview production build locally
 GitHub Actions workflow (`.github/workflows/deploy.yml`) builds and deploys to GitHub Pages on push to `main`. The `dist/` folder is the build output.
 
 Release gate for the career-plan funnel: `npm run release:verify` (see `scripts/verify-career-plan-release.mjs` and `Handover.md`).
+
+## Blog posts
+
+Anything for blog.remnantsecurity.com (writing, screenshots, deploys) goes through the shared `product-diary-blog` skill
+(`~/.agents/skills/product-diary-blog/`). The blog repo is `~/projects/product-diary`; it is public, `main` is protected,
+and a post deployed from an unmerged branch is overwritten by the nightly deploy.

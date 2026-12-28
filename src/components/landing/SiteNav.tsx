@@ -32,7 +32,7 @@ function Dropdown({ label, items }: { label: string; items: SiteLink[] }) {
         hidden={!open}
         className="absolute right-0 top-full z-50 w-80 pt-2"
       >
-        <ul className="rounded-[14px] border border-border bg-card p-2 shadow-[0_18px_40px_-12px_oklch(0_0_0/0.6)]">
+        <ul className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-[14px] border border-border bg-card p-2 shadow-[0_18px_40px_-12px_oklch(0_0_0/0.6)]">
           {items.map((s) => (
             <li key={s.href}>
               <a href={s.href} className="block rounded-[10px] px-3 py-2.5 transition-colors hover:bg-secondary">
